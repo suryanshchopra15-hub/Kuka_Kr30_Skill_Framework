@@ -39,7 +39,9 @@ CHANGELOG.md
 ## Build
 
 ```bash
-colcon build --symlink-install
+cd ~/ros2_ws && \
+source /opt/ros/humble/setup.bash && \
+colcon build --symlink-install && \
 source install/setup.bash
 ```
 
