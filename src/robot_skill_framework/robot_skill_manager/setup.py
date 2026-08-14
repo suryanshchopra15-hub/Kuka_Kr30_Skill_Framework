@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'skill_manager = robot_skill_manager.skill_manager:main',
         ],
     },
 )

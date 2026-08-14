@@ -3,7 +3,7 @@
 <package format="3">
   <name>robot_skill_examples</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Example clients for the robot skill demo framework</description>
   <maintainer email="suryanshchopra15@gmail.com">suryansh</maintainer>
   <license>Apache-2.0</license>
 

@@ -1,5 +1,6 @@
 # Goal
 string task_name
+string parameters
 
 ---
 # Result

@@ -7,35 +7,61 @@ from control_msgs.action import FollowJointTrajectory
 from trajectory_msgs.msg import JointTrajectory
 from trajectory_msgs.msg import JointTrajectoryPoint
 
-from builtin_interfaces.msg import Duration
-
 
 class TrajectoryExecutor:
+    """Execute joint trajectories through ROS 2 control."""
 
     def __init__(self, node):
-
         self._node = node
 
-        self._client = ActionClient(
-            node,
+        self._action_client = ActionClient(
+            self._node,
             FollowJointTrajectory,
-            "/joint_trajectory_controller/follow_joint_trajectory"
+            "/joint_trajectory_controller/"
+            "follow_joint_trajectory",
         )
+
+    def _wait_for_action_server(self):
+        """Wait for the FollowJointTrajectory action server."""
+        self._node.get_logger().info(
+            "Waiting for FollowJointTrajectory action server..."
+        )
+
+        if not self._action_client.wait_for_server(
+            timeout_sec=5.0
+        ):
+            self._node.get_logger().error(
+                "FollowJointTrajectory action server "
+                "is not available."
+            )
+            return False
+
+        return True
 
     def execute(
         self,
         joint_names,
         joint_positions,
-        duration=5
+        duration=5,
     ):
+        """Execute a single joint target."""
+        if not joint_names:
+            self._node.get_logger().error(
+                "No joint names provided."
+            )
+            return False
 
-        self._node.get_logger().info(
-            "Waiting for trajectory controller..."
-        )
+        if not joint_positions:
+            self._node.get_logger().error(
+                "No joint positions provided."
+            )
+            return False
 
-        self._client.wait_for_server()
-
-        goal_msg = FollowJointTrajectory.Goal()
+        if len(joint_names) != len(joint_positions):
+            self._node.get_logger().error(
+                "Joint name and position counts do not match."
+            )
+            return False
 
         trajectory = JointTrajectory()
 
@@ -45,61 +71,99 @@ class TrajectoryExecutor:
 
         point.positions = list(joint_positions)
 
-        point.time_from_start = Duration(
-            sec=duration,
-            nanosec=0
-        )
+        point.time_from_start.sec = int(duration)
+
+        point.time_from_start.nanosec = 0
 
         trajectory.points.append(point)
 
-        goal_msg.trajectory = trajectory
+        return self.execute_trajectory(trajectory)
+
+    def execute_trajectory(self, trajectory):
+        """Execute a complete JointTrajectory."""
+        if not trajectory.joint_names:
+            self._node.get_logger().error(
+                "Trajectory contains no joint names."
+            )
+            return False
+
+        if not trajectory.points:
+            self._node.get_logger().error(
+                "Trajectory contains no points."
+            )
+            return False
+
+        if not self._wait_for_action_server():
+            return False
 
         self._node.get_logger().info(
-            "Sending trajectory..."
+            f"Executing trajectory with "
+            f"{len(trajectory.points)} points."
         )
 
-        send_goal_future = self._client.send_goal_async(
-            goal_msg
+        goal = FollowJointTrajectory.Goal()
+
+        goal.trajectory = trajectory
+
+        self._node.get_logger().info(
+            f"Sending trajectory with "
+            f"{len(trajectory.joint_names)} joints."
+        )
+
+        goal_future = self._action_client.send_goal_async(
+            goal
         )
 
         rclpy.spin_until_future_complete(
             self._node,
-            send_goal_future
+            goal_future,
         )
 
-        goal_handle = send_goal_future.result()
+        goal_handle = goal_future.result()
+
+        if goal_handle is None:
+            self._node.get_logger().error(
+                "Failed to send trajectory goal."
+            )
+            return False
 
         if not goal_handle.accepted:
-
             self._node.get_logger().error(
-                "Trajectory rejected."
+                "Trajectory goal was rejected."
             )
-
             return False
 
         self._node.get_logger().info(
-            "Trajectory accepted."
+            "Trajectory goal accepted."
         )
 
         result_future = goal_handle.get_result_async()
 
         rclpy.spin_until_future_complete(
             self._node,
-            result_future
+            result_future,
         )
 
-        result = result_future.result().result
+        result = result_future.result()
 
-        if result.error_code == FollowJointTrajectory.Result.SUCCESSFUL:
-
-            self._node.get_logger().info(
-                "Trajectory execution completed."
+        if result is None:
+            self._node.get_logger().error(
+                "No trajectory execution result received."
             )
+            return False
 
-            return True
+        error_code = result.result.error_code
 
-        self._node.get_logger().error(
-            f"Trajectory execution failed: {result.error_string}"
+        if error_code != 0:
+            self._node.get_logger().error(
+                "Trajectory execution failed. "
+                f"FollowJointTrajectory error code: "
+                f"{error_code}"
+            )
+            return False
+
+        self._node.get_logger().info(
+            "Trajectory execution completed successfully."
         )
 
-        return False
+        return True

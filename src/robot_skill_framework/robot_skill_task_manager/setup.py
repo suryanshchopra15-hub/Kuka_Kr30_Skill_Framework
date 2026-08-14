@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'task_manager = robot_skill_task_manager.task_manager:main',
         ],
     },
 )
