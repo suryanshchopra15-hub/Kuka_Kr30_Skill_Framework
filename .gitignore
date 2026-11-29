@@ -24,3 +24,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Welding experiment artifacts
+/bags/
+*.bak
+/frames_*.gv
+/frames_*.pdf

@@ -1,548 +1,486 @@
 # Modular Robotics Skill Framework
 
-A modular ROS 2 robotics framework developed around a simulated KUKA KR30 R2100 industrial manipulator with a welding torch end effector.
-
-The framework demonstrates reusable motion primitives, composable robot skills, motion planning, trajectory execution, and task level control.
-
-The project is designed as a software focused robotics framework for learning, demonstrating, and extending modular robot capabilities. It uses a simulated robot only. No physical robot is required for the current project.
-
 ## Overview
 
-The framework separates robot functionality into reusable layers:
+A ROS 2 based modular robotics framework for coordinated
+robotic welding in a simulated manufacturing cell.
+
+The framework integrates a six-axis KUKA KR30 R2100
+industrial robot with an independently controlled rotary
+positioner, MoveIt 2, Gazebo and ros2_control.
+
+The main objective is to develop reusable robotic skills
+that combine motion planning, process control and
+coordinated trajectory execution.
+
+The demonstrated welding process is simulated software
+process control. Physical welding, material deposition
+and weld quality are outside the validated scope.
+
+## Development status
+
+As of November 29, 2026:
+
+- Integrated robotic welding skill demonstrated.
+- Collision-aware approach planning demonstrated.
+- Coordinated robot and rotary-table motion demonstrated.
+- Simulated welding activation and deactivation verified.
+- Automatic endpoint settling implemented.
+- Three simulation experiments quantitatively evaluated.
+- 65 regression tests passed in the selected test suites.
+- Eight final comparative figures generated.
+
+## System configuration
+
+| Component | Configuration |
+|---|---|
+| Operating system | Ubuntu 22.04 |
+| ROS distribution | ROS 2 Humble |
+| Simulator | Gazebo Fortress |
+| Robot | KUKA KR30 R2100 iontec |
+| Robot degrees of freedom | 6 |
+| External positioner | 1 rotary axis |
+| Motion planning | MoveIt 2 |
+| Approach planner | OMPL RRTConnect |
+| Cartesian motion planning | Pilz |
+| Controller interface | FollowJointTrajectory |
+| Welding process | Simulated state machine |
+
+## Framework packages
+
+| Package | Responsibility |
+|---|---|
+| robot_skill_bringup | Integrated simulation launch |
+| robot_skill_interfaces | Task action interfaces |
+| robot_skill_primitives | Reusable motion and process primitives |
+| robot_skill_planner | IK, TF, motion planning and execution |
+| robot_skill_manager | Reusable skills and skill composition |
+| robot_skill_task_manager | Task-level ROS 2 action server |
+| robot_skill_examples | Example task clients |
+| robot_skill_welding_cell | Cell model, seam generation, synchronization and welding process |
+
+The KUKA robot description and simulation packages
+are located in `src/kuka_robot_descriptions`.
+
+## Architecture
 
 ```text
-ROS 2 Action
-    |
-    v
-Task Manager
-    |
-    v
+External task client
+        |
+        v
+Task Manager (/execute_task)
+        |
+        v
 Skill Manager
-    |
-    +--------------------+
-    |                    |
-    v                    v
-Skills              Primitive Factory
-    |                    |
-    |                    +--> MoveJoint
-    |                    +--> MovePose
-    |                    +--> MoveLinear
-    |                    +--> Wait
-    |
-    +--> MoveHome
-    +--> MoveJoint
-    +--> MovePose
-    +--> MoveLinear
-    +--> ApproachAndInspect
-    |
-    v
-Planner
-    |
-    +--> IK Solver
-    +--> Pilz LIN
-    |
-    v
-Trajectory Executor
-    |
-    v
-ros2_control
-    |
-    v
-KUKA KR30 R2100 Simulation
-    |
-    +--> Gazebo
-    +--> MoveIt
-    +--> RViz
-
+        |
+        v
+CircularWeldSkill
+        |
+        v
+Validated radial execution
+        |
+        +-- Initial configuration verification
+        +-- Planning scene verification
+        +-- Collision-aware approach execution
+        +-- Approach settling
+        +-- Simulated welding activation
+        +-- Synchronized trajectory execution
+        +-- Simulated welding deactivation
+        +-- Final endpoint settling
+        |
+        v
+Task result
 ```
 
-The architecture is intentionally modular so that higher level robot behavior can be composed from reusable skills and lower level primitives.
+The robot and rotary table use separate trajectory
+controllers with a common scheduled trajectory start.
 
-## Project Goals
+## Welding cell configuration
 
-The framework was developed to demonstrate:
+- Circular workpiece radius: 0.24 m.
+- Seam centre in world coordinates: (1.60, 0.0, 0.92) m.
+- Rotary-table axis: local Z.
+- Nominal simulated torch stand-off: 20 mm.
+- Torch orientation: radially inward for the final experiment.
+- Tool collision geometry: two cylindrical components.
 
-ROS 2 package architecture
-Modular robotics software design
-Motion planning with MoveIt
-Cartesian linear motion with Pilz Industrial Motion Planner
-Joint trajectory execution through ros2_control
-Reusable motion primitives
-Composable robot skills
-Task level ROS 2 actions
-Simulation based robot development
-Automated testing and code quality checks
+The intentional fixed mounting contact between
+`link_6` and `welding_torch` is allowed in MoveIt.
+Other collision-matrix entries are preserved.
 
-## Robot
+## Coordinated motion model
 
-The framework is developed around:
-
-Robot: KUKA KR30 R2100
-Family: Iontec
-Degrees of Freedom: 6
-End effector: Welding torch
-Environment: Simulation
-
-## End Effector
-
-The simulated KR30 R2100 is configured with a welding torch as its end effector.
-
-The robot model exposes the following relevant tool frames:
-
-flange
-  |
-  +--> tool0
-  |
-  +--> tcp
-  |
-  +--> welding_torch
-
-  The robot description and KUKA support packages are provided under:
-
-src/kuka_robot_descriptions/
-
-The current project uses:
-
-kuka_iontec_support
-kuka_gazebo
-kuka_kr_moveit_config
-kuka_resources
-kuka_mock_hardware_interface
-
-The primary KR30 model is:
-
-kuka_iontec_support/urdf/kr30_r2100.urdf.xacro
-
-## Framework Packages
-
-### `robot_skill_bringup`
-
-Provides the launch files used to start the complete framework.
-
-The main integrated launch file is:
-
-`gazebo_skill_demo.launch.py`
-
-It brings up the integrated simulation and execution stack:
-
-- Gazebo
-- KUKA KR30 R2100
-- ros2_control
-- MoveIt
-- RViz
-- Task Manager
-
-### `robot_skill_interfaces`
-
-Defines the ROS 2 action interfaces used to execute robot tasks.
-
-Current action:
-
-`ExecuteTask.action`
-
-The goal contains:
+The relative seam progression is defined by:
 
 ```text
-string task_name
-string parameters
+omega = welding_speed / seam_radius
+
+alpha(t) = alpha_start + omega * t
+
+theta(t) = -k * omega * t
+
+phi(t) = alpha(t) + theta(t)
 ```
 
-The result contains:
+Where:
 
-```text
-bool success
-string message
-```
+- alpha is the material angle in the rotating seam frame.
+- theta is the rotary-table angle.
+- phi is the TCP angular position in the world frame.
+- k is the table motion allocation, between 0 and 1.
 
-The feedback contains:
+For the final experiment:
 
-```text
-string current_skill
-```
+| Parameter | Value |
+|---|---:|
+| Table allocation | 0.75 |
+| Start angle | 135 degrees |
+| Robot angular travel around workpiece | 90 degrees |
+| Rotary-table rotation | -270 degrees |
+| Commanded relative seam coverage | 360 degrees |
+| Seam trajectory points | 37 |
+| Nominal trajectory duration | 72 s |
 
-### `robot_skill_primitives`
+The final radial trajectory is generated and validated
+before execution using ROS 2 and MoveIt services, then
+loaded by the integrated welding skill.
 
-Contains reusable low level robot primitives.
+## Workspace build
 
-Current primitives:
+The following commands assume the required ROS 2,
+Gazebo, MoveIt and controller dependencies are installed.
 
-```text
-MoveJoint
-MovePose
-MoveLinear
-Wait
-```
-
-The primitives delegate robot motion requests to the planner rather than
-directly coupling application logic to the robot controller.
-
-### `robot_skill_planner`
-
-Responsible for motion planning, robot state handling and trajectory
-execution.
-
-Main components:
-
-```text
-planner.py
-ik_solver.py
-robot_state.py
-trajectory_executor.py
-```
-
-The planner provides:
-
-```text
-Joint motion
-Pose motion
-Linear Cartesian motion
-Robot state access
-```
-Linear Cartesian motion uses:
-
-Pilz Industrial Motion Planner
-
-Trajectory execution uses:
-
-FollowJointTrajectory
-
-through:
-
-joint_trajectory_controller
-
-### `robot_skill_manager`
-
-Manages reusable robot skills and skill composition.
-
-Current skills:
-
-MoveHomeSkill
-MoveJointSkill
-MovePoseSkill
-MoveLinearSkill
-ApproachAndInspectSkill
-
-Skills combine primitives and planner functionality into higher level robot
-behaviors.
-
-ApproachAndInspectSkill is currently demonstrated as a composite skill:
-
-MoveJoint
-   ↓
-MoveLinear
-   ↓
-Wait
-
-### `robot_skill_task_manager`
-
-Provides the task level ROS 2 action server.
-
-The action is exposed as:
-
-/execute_task
-
-The Task Manager receives a task request and routes it through the
-Skill Manager for execution.
-
-### `robot_skill_examples`
-
-Contains example clients for interacting with the framework.
-
-## Main Execution Flow
-
-A typical task follows this path:
-```text
-ROS 2 action client
-        |
-        v
-/execute_task
-        |
-        v
-TaskManager
-        |
-        v
-SkillManager
-        |
-        v
-Skill
-        |
-        v
-Primitive
-        |
-        v
-Planner
-        |
-        v
-MoveIt / Pilz
-        |
-        v
-JointTrajectory
-        |
-        v
-ros2_control
-        |
-        v
-KR30 R2100 simulation
-```
-
-This separation allows skills to be changed or extended without directly rewriting controller level logic.
-
-## Requirements
-
-The project was developed for:
-
-Ubuntu Linux
-ROS 2 Humble
-Python 3
-Gazebo Sim
-MoveIt 2
-ros2_control
-Pilz Industrial Motion Planner
-RViz
-
-## Workspace Setup
-
-Clone or place the project in a ROS 2 workspace:
-
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws
-
-Source ROS 2:
-
+```bash
 source /opt/ros/humble/setup.bash
-
-Build the workspace:
-
+cd ~/ros2_ws
 colcon build --symlink-install
+source install/setup.bash
+```
 
-Source the workspace:
+## Start the simulation
 
+```bash
+cd ~/ros2_ws
+source /opt/ros/humble/setup.bash
 source install/setup.bash
 
-## Start the Complete Simulation
+ros2 launch robot_skill_bringup \
+gazebo_skill_demo.launch.py \
+robot_model:=kr30_r2100 \
+robot_family:=iontec
+```
 
-The recommended integrated launch is:
+Keep the launch terminal running.
 
-ros2 launch robot_skill_bringup gazebo_skill_demo.launch.py \
-  robot_model:=kr30_r2100 \
-  robot_family:=iontec
+## Configure the collision scene
 
-This launches the KR30 R2100 simulation together with the MoveIt and task execution stack.
+In a separate terminal:
 
-## Verify the Runtime
+```bash
+cd ~/ros2_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
 
-Check the MoveIt services:
+PYTHONNOUSERSITE=1 python3 scripts/setup_collision_scene.py
+PYTHONNOUSERSITE=1 python3 scripts/setup_torch_mount.py
+```
 
-ros2 service list | grep -E "compute_ik|plan_kinematic_path"
+These scripts must be reapplied after a fresh simulation
+startup because the planning scene modifications are
+runtime configuration.
 
-Expected:
+Confirm that the home configuration is valid.
 
-/compute_ik
-/plan_kinematic_path
+## Runtime verification
 
-Check the controllers:
-
+```bash
 ros2 control list_controllers
 
-Expected active controllers include:
+ros2 control list_controllers \
+-c /welding_cell/controller_manager
 
-joint_state_broadcaster
-joint_trajectory_controller
+ros2 action list
 
-Check the task action:
+ros2 topic info /clock
+```
 
-ros2 action info /execute_task
+Required trajectory actions:
 
-Expected:
+```text
+/joint_trajectory_controller/follow_joint_trajectory
 
-Action servers: 1
-    /task_manager
+/welding_cell/rotary_table_controller/follow_joint_trajectory
+```
 
-## Execute a Task
+The Task Manager exposes:
 
-Joint task
+```text
+/execute_task
+```
+
+## Demonstrate the integrated welding skill
+
+The validated trajectory used in the final experiment is:
+
+```text
+results/validated_radial_planned_20261128_172523.json
+```
+
+The robot must be at the validated initial configuration
+and the rotary table must be at zero.
+
+Do not execute the saved trajectory from an arbitrary
+robot configuration.
+
+These commands are intended only for the demonstrated
+Gazebo simulation.
+
+First define the absolute path and create the action goal:
+
+```bash
+cd ~/ros2_ws
+
+export PLAN="$PWD/results/validated_radial_planned_20261128_172523.json"
+
+make_goal() {
+    python3 -c '
+import json, os, sys
+print(json.dumps({
+    "task_name": "circular_weld",
+    "parameters": json.dumps({
+        "validated_plan_path": os.environ["PLAN"],
+        "plan_only": sys.argv[1] == "true",
+        "welding_enabled": sys.argv[2] == "true"
+    })
+}))
+' "$1" "$2"
+}
+```
+
+### Validation-only execution
+
+```bash
 ros2 action send_goal \
-  /execute_task \
-  robot_skill_interfaces/action/ExecuteTask \
-  "{task_name: 'move_joint', parameters: '{\"preset\":\"ready\"}'}"
-Linear Cartesian motion
+/execute_task \
+robot_skill_interfaces/action/ExecuteTask \
+"$(make_goal true false)"
+```
 
-A known valid demonstration target is:
+This does not command robot movement or activate welding.
 
-x  = 1.10
-y  = 0.0
-z  = 1.30
-qx = 0.0
-qy = 1.0
-qz = 0.0
-qw = 0.0
+### Complete integrated demonstration
 
-Run:
+After successful validation, confirm that no other
+motion goals are active.
 
+```bash
 ros2 action send_goal \
-  /execute_task \
-  robot_skill_interfaces/action/ExecuteTask \
-  "{task_name: 'move_linear', parameters: '{\"x\":1.10,\"y\":0.0,\"z\":1.30,\"qx\":0.0,\"qy\":1.0,\"qz\":0.0,\"qw\":0.0,\"velocity_scaling\":1.0,\"acceleration_scaling\":1.0}'}"
-Composite skill
-ros2 action send_goal \
-  /execute_task \
-  robot_skill_interfaces/action/ExecuteTask \
-  "{task_name: 'approach_and_inspect', parameters: '{\"joint_preset\":\"ready\",\"x\":1.10,\"y\":0.0,\"z\":1.30,\"velocity_scaling\":0.5,\"acceleration_scaling\":0.5,\"dwell\":1.0}'}"
+/execute_task \
+robot_skill_interfaces/action/ExecuteTask \
+"$(make_goal false true)"
+```
 
-This quaternion represents the tool orientation used by the demonstrated target pose.
+Expected task result:
 
-Successful execution returns:
-
+```text
 success: true
 message: Task completed
 Goal finished with status: SUCCEEDED
+```
 
-## Convenience Scripts
+The simulated welding process is activated before
+the scheduled synchronized motion and deactivated
+after the trajectory actions complete.
 
-The repository contains optional developer and demonstration utilities:
+## Validation methodology
 
-scripts/
-├── run_skill_framework.sh
-└── cleanup_skill_framework.sh
+The final radial seam plan includes:
 
-Start the full simulation:
+- 37 sequential inverse kinematics solutions.
+- Joint position and segment-average velocity checks.
+- OMPL collision-aware approach planning.
+- 42 approach waypoints.
+- 340 sampled robot configuration checks.
+- Conservative minimum sampled radial torch
+  clearance of 9.804 mm.
+- Approach joint tolerance of 0.003 rad.
+- Final position tolerance of 0.01 rad.
+- Endpoint settling verification.
 
-./scripts/run_skill_framework.sh gazebo
+Sampled collision validation is not a continuous
+collision-free motion guarantee.
 
-Clean up running framework processes:
+## Experimental evaluation
 
-./scripts/cleanup_skill_framework.sh
+Three experiments were performed using the simulated cell.
 
-These scripts are convenience tools only. The ROS 2 launch files and packages remain the actual framework implementation.
+| Metric | Elevated 25% | Radial 75% | Integrated 75% |
+|---|---:|---:|---:|
+| Valid samples | 361 | 361 | 361 |
+| Radial RMSE [mm] | 0.500154 | 0.143045 | 0.143033 |
+| Vertical RMSE [mm] | 0.175087 | 0.025444 | 0.023536 |
+| Geometric RMSE [mm] | 0.529915 | 0.145290 | 0.144956 |
+| Cartesian RMSE [mm] | 4.154320 | 4.178786 | 4.178818 |
+| Relative coverage at 72 s [deg] | 359.011 | 358.994 | 358.993 |
+| TCP equivalent delay [ms] | 199.224 | 199.987 | 199.987 |
+| Table equivalent delay [ms] | 200.000 | 200.000 | 200.000 |
 
-## Testing
+The integrated experiment achieved approximately
+72.6% lower geometric RMSE than the elevated experiment.
 
-The project includes package level tests and framework smoke tests.
+Different orientations, heights and motion allocations
+were used, so this comparison does not isolate the effect
+of any individual design parameter.
 
-Run the framework tests:
+Geometric RMSE describes radial and vertical deviation.
+Time-referenced Cartesian RMSE also includes the
+position error associated with temporal tracking lag.
 
-PYTHONNOUSERSITE=1 colcon test \
-  --packages-select \
-  robot_skill_primitives \
-  robot_skill_manager \
-  robot_skill_planner \
-  robot_skill_task_manager \
-  --event-handlers console_direct+
+## Integrated welding process verification
 
-Inspect the test results:
+Recorded simulation events:
 
-PYTHONNOUSERSITE=1 colcon test-result --verbose
+| Event | Simulation time [s] |
+|---|---:|
+| Simulated welding ON | 123.302 |
+| Common scheduled trajectory start | 125.302 |
+| Nominal trajectory end | 197.302 |
+| Simulated welding OFF | 197.347 |
 
-The framework has been validated through:
+Both trajectory controllers reported successful execution.
 
-Primitive tests
-Skill Manager tests
-Planner tests
-Task Manager tests
-Code style checks
-Documentation style checks
-End to end ROS 2 action execution
-KR30 R2100 simulation
-Gazebo
-MoveIt
-RViz
-ros2_control
-Pilz LIN
+The final position tolerance was satisfied by the
+0.2-second post-trajectory sample.
 
-## Example Composite Workflow
+The integrated rosbag contains 275900 messages,
+including TF, joint states, controller feedback,
+simulation clock and ROS logs.
 
-One of the current demonstration workflows is:
+## Reproduce the experimental analysis
 
-ApproachAndInspect
-        |
-        +--> MoveJoint
-        |
-        +--> MoveLinear
-        |
-        +--> Wait
+Run from the workspace root with ROS 2 sourced.
 
-This demonstrates how higher level behavior can be assembled from reusable building blocks.
+```bash
+PYTHONNOUSERSITE=1 python3 \
+scripts/analyze_coordinated_motion.py \
+bags/coordinated_final_20261128_152429
 
-## Design Principles
+PYTHONNOUSERSITE=1 python3 \
+scripts/analyze_radial_motion.py \
+bags/radial_seam_dry_run_20261128_172643
 
-The framework follows several principles:
+PYTHONNOUSERSITE=1 python3 \
+scripts/analyze_integrated_welding.py \
+bags/integrated_welding_20261128_180038
 
-### Separation of concerns
+PYTHONNOUSERSITE=1 python3 \
+scripts/check_integrated_endpoint.py
 
-Task management, skill management, planning, primitives, and trajectory execution are kept separate.
+PYTHONNOUSERSITE=1 python3 \
+scripts/plot_final_comparison.py
+```
 
-### Reusability
+These analysis scripts are configured for the recorded
+experimental trajectories and their timestamps.
 
-Motion primitives are designed to be used by multiple skills.
+They are offline operations and do not command motion.
 
-### Planner abstraction
+## Experimental figures
 
-Skills do not directly implement controller logic. Motion requests are delegated to the planner.
+Generated PNG and SVG figures are stored in:
 
-### Simulation first
+```text
+results/final_figures/
+```
 
-The framework is designed to operate entirely in simulation so that development and demonstration do not depend on access to a physical robot.
+The directory contains:
 
-### Extensibility
+1. Circular TCP trajectories.
+2. Geometric tracking errors.
+3. Cartesian tracking errors.
+4. Phase errors.
+5. Equivalent timing offsets.
+6. Comparative RMSE.
+7. Integrated endpoint settling.
+8. Simulated welding process timing.
 
-Additional skills and primitives can be added without restructuring the entire framework.
+Comparative numerical results are stored in
+`results/final_figures/experimental_summary.csv`.
 
-## Repository Structure
+![Comparative experimental RMSE](results/final_figures/06_comparative_rmse.png)
+
+## Regression testing
+
+```bash
+cd ~/ros2_ws
+
+PYTHONNOUSERSITE=1 python3 -m pytest -q \
+src/robot_skill_framework/robot_skill_welding_cell/test \
+src/robot_skill_framework/robot_skill_manager/tests
+```
+
+Latest recorded result:
+
+```text
+65 passed
+```
+
+This result applies to the selected test suites,
+not necessarily every test in the workspace.
+
+## Repository structure
 
 ```text
 ros2_ws/
-├── README.md
-├── .gitignore
-├── scripts/
-│   ├── run_skill_framework.sh
-│   └── cleanup_skill_framework.sh
-└── src/
-    ├── robot_skill_framework/
-    │   ├── robot_skill_bringup/
-    │   ├── robot_skill_examples/
-    │   ├── robot_skill_interfaces/
-    │   ├── robot_skill_manager/
-    │   ├── robot_skill_planner/
-    │   ├── robot_skill_primitives/
-    │   └── robot_skill_task_manager/
-    └── kuka_robot_descriptions/
-        ├── kuka_gazebo/
-        ├── kuka_iontec_support/
-        ├── kuka_kr_moveit_config/
-        ├── kuka_mock_hardware_interface/
-        └── kuka_resources/
+|-- src/
+|   |-- kuka_robot_descriptions/
+|   `-- robot_skill_framework/
+|-- scripts/
+|-- results/
+|   `-- final_figures/
+|-- bags/
+|-- docs/
+|-- README.md
+`-- CHANGELOG.md
 ```
-Generated ROS 2 directories are not part of the source repository:
 
-build/
-install/
-log/
+## Limitations
 
-## Project Scope
+- Simulation-only validation.
+- No physical welding or material deposition.
+- No physical robot accuracy or weld quality assessment.
+- Single rotary-axis positioner.
+- Circular seam geometry in the demonstrated scenario.
+- Integrated radial execution uses a previously
+  validated trajectory.
+- Approximately 200 ms equivalent tracking lag.
+- Limited experimental trials; no statistical
+  repeatability study.
+- Sampled rather than continuous collision validation.
+- Incomplete industrial fault handling and safety validation.
+- Welding activation is not precisely synchronized
+  with physical arc initiation or termination.
 
-This repository represents a simulation based modular robotics framework.
+Equivalent delay differences must not be interpreted
+as directly measured controller synchronization precision.
 
-It does not provide physical robot control.
+## Future work
 
-The KUKA KR30 R2100 is used as the target robot model for development and simulation architecture. The framework is intentionally designed so that the high level software concepts are not tightly coupled to one specific physical robot controller.
+- Online coordinated Cartesian trajectory generation.
+- Additional seam geometries and external axes.
+- Improved trajectory tracking and latency compensation.
+- Extended controller timeout and cancellation handling.
+- Physical welding process integration.
+- Hardware validation and repeatability experiments.
 
-## Future Extensions
+## Historical documentation
 
-Potential extensions include:
+The original framework README is preserved in
+[docs/README_baseline.md](docs/README_baseline.md)
+as a historical reference.
 
-- Task cancellation and preemption
-- Richer action feedback
-- Planning scene management
-- Collision object handling
-- Additional motion primitives
-- More complex skill sequences
-- Perception driven tasks
-- Welding process skills
-- Tool and TCP configuration
-- Sensor integration
-- Task parameter schemas
-- Execution monitoring and fault recovery
-- Hardware interface integration
+The current README takes precedence for the
+coordinated welding demonstration.
 
 ## License and Third Party Components
 

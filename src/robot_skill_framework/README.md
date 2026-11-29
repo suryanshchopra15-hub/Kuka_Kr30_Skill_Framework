@@ -1,50 +1,59 @@
 # Modular Robotics Skill Framework
 
-This directory contains the ROS 2 packages that implement the Modular
-Robotics Skill Framework for the simulated KUKA KR30 R2100.
+ROS 2 packages implementing reusable robotic skills for
+the simulated KUKA KR30 R2100 welding cell.
 
 ## Packages
 
-- `robot_skill_bringup` 
-  Launch files for the integrated simulation and framework startup.
-
-- `robot_skill_interfaces` 
-  ROS 2 action interfaces used to submit robot tasks.
-
-- `robot_skill_primitives` 
-  Reusable low level motion and utility primitives.
-
-- `robot_skill_planner` 
-  Motion planning, inverse kinematics, robot state handling and trajectory
-  execution.
-
-- `robot_skill_manager` 
-  Reusable robot skills and skill composition.
-
-- `robot_skill_task_manager` 
-  Task level action server connecting external task requests to skills.
-
-- `robot_skill_examples` 
-  Example clients for interacting with the framework.
+| Package | Responsibility |
+|---|---|
+| robot_skill_bringup | Integrated launch configuration |
+| robot_skill_interfaces | ExecuteTask action interface |
+| robot_skill_primitives | Motion and welding primitives |
+| robot_skill_planner | Planning, IK, TF and execution |
+| robot_skill_manager | Skills and validated radial execution |
+| robot_skill_task_manager | Task action server |
+| robot_skill_examples | Example task clients |
+| robot_skill_welding_cell | Seam geometry, synchronization, process state and cell model |
 
 ## Architecture
 
 ```text
-Task
-  ↓
+Task client
+    |
 Task Manager
-  ↓
+    |
 Skill Manager
-  ↓
-Skills
-  ↓
-Primitives
-  ↓
-Planner
-  ↓
-MoveIt / Pilz
-  ↓
-ros2_control
-  ↓
-KUKA KR30 R2100 Simulation
+    |
+Reusable Skills
+    |
+Primitives and Planning
+    |
+MoveIt / Coordinated Trajectory Execution
+    |
+Robot Controller + Rotary Table Controller
+    |
+Gazebo Simulation
 ```
+
+## Integrated welding execution
+
+The validated execution path performs:
+
+1. Initial configuration and planning scene verification.
+2. Collision-aware approach execution.
+3. Approach settling.
+4. Simulated welding activation.
+5. Synchronized robot and rotary-table motion.
+6. Simulated welding deactivation.
+7. Final endpoint verification.
+8. Task result reporting.
+
+## Documentation
+
+See the [workspace README](../../README.md) for
+installation, simulation commands, experimental
+results, reproducibility and limitations.
+
+See the [changelog](../../CHANGELOG.md) for
+development history.

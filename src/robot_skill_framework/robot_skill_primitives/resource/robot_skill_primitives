@@ -1,0 +1,3 @@
+ros2 control list_controllers \
+  -c /welding_cell/controller_manager \
+  --spin-time 5

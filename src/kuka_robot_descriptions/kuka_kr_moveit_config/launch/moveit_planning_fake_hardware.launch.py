@@ -1,4 +1,6 @@
-# Copyright 2022 KUKA Hungaria Kft.
+grep -RniE "tool|tcp|flange|welding" \
+src/kuka_robot_descriptions \
+--exclude-dir=__pycache__# Copyright 2022 KUKA Hungaria Kft.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.

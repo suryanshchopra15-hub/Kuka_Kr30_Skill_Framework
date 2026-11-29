@@ -46,8 +46,19 @@ class Planner:
         qy,
         qz,
         qw,
+        target_link="tool0",
     ):
         """Move to a Cartesian pose using MoveIt IK."""
+
+        seed_joint_names = None
+        seed_joint_positions = None
+
+        if self._robot_state.has_state():
+            (
+                seed_joint_names,
+                seed_joint_positions,
+            ) = self._robot_state.get_joint_state()
+
         result = self._ik_solver.compute_ik(
             x,
             y,
@@ -56,6 +67,9 @@ class Planner:
             qy,
             qz,
             qw,
+            target_link=target_link,
+            seed_joint_names=seed_joint_names,
+            seed_joint_positions=seed_joint_positions,
         )
 
         if result is None:

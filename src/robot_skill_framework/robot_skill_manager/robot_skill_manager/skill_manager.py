@@ -1,10 +1,17 @@
-
 from robot_skill_manager.skills.move_home_skill import MoveHomeSkill
 from robot_skill_manager.skills.move_joint_skill import MoveJointSkill
 from robot_skill_manager.skills.move_pose_skill import MovePoseSkill
 from robot_skill_manager.skills.move_linear_skill import MoveLinearSkill
+from robot_skill_manager.skills.rotate_table_skill import RotateTableSkill
 from robot_skill_manager.skills.approach_and_inspect_skill import (
     ApproachAndInspectSkill,
+)
+from robot_skill_manager.skills.circular_weld_skill import (
+    CircularWeldSkill,
+)
+
+from robot_skill_welding_cell.welding_process import (
+    WeldingProcess,
 )
 
 from robot_skill_primitives.motion.primitive_factory import (
@@ -21,18 +28,26 @@ class SkillManager:
     """Registry and dispatcher for robot skills."""
 
     def __init__(self, planner):
+        self._welding_process = WeldingProcess()
+
         self._skills = {
             "move_home": MoveHomeSkill(planner),
             "move_joint": MoveJointSkill(planner),
             "move_pose": MovePoseSkill(planner),
             "move_linear": MoveLinearSkill(planner),
+            "rotate_table": RotateTableSkill(planner),
             "approach_and_inspect": ApproachAndInspectSkill(
                 planner
+            ),
+            "circular_weld": CircularWeldSkill(
+                planner,
+                welding_process=self._welding_process,
             ),
         }
 
         self._primitives = PrimitiveFactory(
-            planner
+            planner,
+            welding_process=self._welding_process,
         ).create()
 
     def execute(
@@ -77,10 +92,20 @@ class SkillManager:
                 **parameters
             )
 
+        if task_name == "rotate_table":
+            return self._skills["rotate_table"].execute(
+                **parameters
+            )
+
         if task_name == "approach_and_inspect":
             return self._skills[
                 "approach_and_inspect"
             ].execute(
+                **parameters
+            )
+
+        if task_name == "circular_weld":
+            return self._skills["circular_weld"].execute(
                 **parameters
             )
 

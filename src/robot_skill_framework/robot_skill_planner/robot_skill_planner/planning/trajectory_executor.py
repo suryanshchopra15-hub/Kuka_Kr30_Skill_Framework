@@ -114,7 +114,7 @@ class TrajectoryExecutor:
             goal
         )
 
-        rclpy.spin_until_future_complete(
+        self._skill_spin_until_future_complete(
             self._node,
             goal_future,
         )
@@ -139,7 +139,7 @@ class TrajectoryExecutor:
 
         result_future = goal_handle.get_result_async()
 
-        rclpy.spin_until_future_complete(
+        self._skill_spin_until_future_complete(
             self._node,
             result_future,
         )
@@ -167,3 +167,19 @@ class TrajectoryExecutor:
         )
 
         return True
+
+    def set_callback_executor(self, executor):
+        """Use an explicitly owned executor for the isolated skill node."""
+        self._skill_callback_executor = executor
+
+    def _skill_spin_once(self, node, *args, **kwargs):
+        executor = getattr(self, "_skill_callback_executor", None)
+        if executor is None:
+            return rclpy.spin_once(node, *args, **kwargs)
+        return executor.spin_once(*args, **kwargs)
+
+    def _skill_spin_until_future_complete(self, node, *args, **kwargs):
+        executor = getattr(self, "_skill_callback_executor", None)
+        if executor is None:
+            return rclpy.spin_until_future_complete(node, *args, **kwargs)
+        return executor.spin_until_future_complete(*args, **kwargs)

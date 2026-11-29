@@ -44,11 +44,21 @@ def launch_setup(context, *args, **kwargs):
         }.items(),
     )
 
+    welding_cell = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            [
+                get_package_share_directory("robot_skill_welding_cell"),
+                "/launch/welding_cell_spawn.launch.py",
+            ]
+        ),
+    )
+
     task_manager = Node(
         package="robot_skill_task_manager",
         executable="task_manager",
         name="task_manager",
         output="screen",
+        parameters=[{"use_sim_time": True}],
     )
 
     delayed_moveit = TimerAction(
@@ -63,6 +73,7 @@ def launch_setup(context, *args, **kwargs):
 
     return [
         gazebo,
+        welding_cell,
         delayed_moveit,
         delayed_task_manager,
     ]

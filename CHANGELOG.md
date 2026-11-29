@@ -8,7 +8,49 @@ The project follows Semantic Versioning.
 
 ### Added
 
-- Placeholder for upcoming changes.
+- Independently controlled rotary welding positioner.
+- Circular seam representation and trajectory generation.
+- Coordinated robot and rotary-table motion model.
+- Synchronized trajectory representation and execution.
+- Reusable circular welding and table rotation skills.
+- Simulated welding process state machine.
+- TCP transformations and sequential seeded IK.
+- Radially inward torch orientation.
+- MoveIt collision-scene configuration.
+- OMPL collision-aware approach planning.
+- Sampled trajectory validation.
+- Reusable validated radial execution module.
+- Automatic endpoint settling and timestamp verification.
+- Rosbag recording and offline experimental analysis.
+- Three evaluated coordinated motion experiments.
+- Eight comparative experimental figures.
+
+### Changed
+
+- Corrected relative seam and rotary-table synchronization.
+- Added a common scheduled controller trajectory start.
+- Configured simulation time for coordinated execution.
+- Updated torch visual and collision geometry.
+- Added the validated trajectory execution path to CircularWeldSkill.
+- Updated primitive registry test expectations.
+- Expanded framework documentation.
+
+### Verified
+
+- Four integration packages built successfully.
+- 65 tests passed in the selected regression suites.
+- 340 sampled configurations validated for the radial plan.
+- Integrated simulated welding action completed successfully.
+- Final endpoint tolerance independently verified from recorded data.
+- Integrated geometric tracking RMSE of approximately 0.145 mm.
+
+### Limitations
+
+- Simulation-only process validation.
+- Approximately 200 ms equivalent tracking lag.
+- Limited experimental trials.
+- Previously validated radial trajectory required.
+
 
 ## [1.0.0] - 2026-08-14
 

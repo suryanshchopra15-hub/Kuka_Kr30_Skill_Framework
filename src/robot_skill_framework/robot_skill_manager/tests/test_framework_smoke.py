@@ -1,3 +1,4 @@
+import robot_skill_manager.skill_manager as skill_manager_module
 from robot_skill_manager.skill_manager import SkillManager
 from robot_skill_manager.skills.move_home_skill import MoveHomeSkill
 from robot_skill_manager.skills.move_joint_skill import MoveJointSkill
@@ -103,7 +104,20 @@ def test_skill_sequence():
     ]
 
 
-def test_skill_manager_registry():
+def test_skill_manager_registry(monkeypatch):
+    class DummyCircularWeldSkill:
+        def __init__(self, planner, welding_process):
+            pass
+
+        def execute(self, **parameters):
+            return True
+
+    monkeypatch.setattr(
+        skill_manager_module,
+        "CircularWeldSkill",
+        DummyCircularWeldSkill,
+    )
+
     manager = SkillManager(
         DummyPlanner()
     )
@@ -114,6 +128,8 @@ def test_skill_manager_registry():
         "move_pose",
         "move_linear",
         "approach_and_inspect",
+        "rotate_table",
+        "circular_weld",
     }
 
     assert set(manager._primitives.keys()) == {
@@ -121,4 +137,7 @@ def test_skill_manager_registry():
         "move_pose",
         "move_linear",
         "wait",
+        "start_welding",
+        "stop_welding",
+        "approach_weld_point",
     }

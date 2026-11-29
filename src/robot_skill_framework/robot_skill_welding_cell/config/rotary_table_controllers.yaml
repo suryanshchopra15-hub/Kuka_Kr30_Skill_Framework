@@ -1,0 +1,28 @@
+/welding_cell/controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    rotary_table_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+/welding_cell/rotary_table_controller:
+  ros__parameters:
+    joints:
+      - rotary_table_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+
+    allow_partial_joints_goal: false
+    open_loop_control: false
+    allow_nonzero_velocity_at_trajectory_end: true

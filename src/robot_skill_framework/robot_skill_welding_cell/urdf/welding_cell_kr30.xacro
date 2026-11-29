@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="welding_cell">
+
+  <!-- KUKA KR30 -->
+  <xacro:include
+    filename="$(find kuka_iontec_support)/urdf/kr30_r2100_macro.xacro"/>
+
+  <xacro:kuka_kr30_r2100_robot
+    prefix="kr30_"
+    package_name="kuka_iontec_support"/>
+
+</robot>

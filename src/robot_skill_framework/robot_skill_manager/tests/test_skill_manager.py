@@ -1,3 +1,4 @@
+import robot_skill_manager.skill_manager as skill_manager_module
 from robot_skill_manager.skill_manager import SkillManager
 from robot_skill_primitives.motion.skill_config import POSE_1
 
@@ -15,7 +16,20 @@ class DummyPlanner:
         return True
 
 
-def test_move_pose_1_routes_to_pose_preset():
+def test_move_pose_1_routes_to_pose_preset(monkeypatch):
+    class DummyCircularWeldSkill:
+        def __init__(self, planner, welding_process):
+            pass
+
+        def execute(self, **parameters):
+            return True
+
+    monkeypatch.setattr(
+        skill_manager_module,
+        "CircularWeldSkill",
+        DummyCircularWeldSkill,
+    )
+
     planner = DummyPlanner()
     manager = SkillManager(planner)
 
@@ -26,7 +40,20 @@ def test_move_pose_1_routes_to_pose_preset():
     assert planner.calls[0][1] == POSE_1
 
 
-def test_move_joint_ready_routes_to_joint_preset():
+def test_move_joint_ready_routes_to_joint_preset(monkeypatch):
+    class DummyCircularWeldSkill:
+        def __init__(self, planner, welding_process):
+            pass
+
+        def execute(self, **parameters):
+            return True
+
+    monkeypatch.setattr(
+        skill_manager_module,
+        "CircularWeldSkill",
+        DummyCircularWeldSkill,
+    )
+
     planner = DummyPlanner()
     manager = SkillManager(planner)
 
@@ -42,3 +69,23 @@ def test_move_joint_ready_routes_to_joint_preset():
         "joint_5",
         "joint_6",
     ]
+
+
+def test_welding_primitives_are_registered(monkeypatch):
+    class DummyCircularWeldSkill:
+        def __init__(self, planner, welding_process):
+            pass
+
+        def execute(self, **parameters):
+            return True
+
+    monkeypatch.setattr(
+        skill_manager_module,
+        "CircularWeldSkill",
+        DummyCircularWeldSkill,
+    )
+
+    manager = SkillManager(DummyPlanner())
+
+    assert "start_welding" in manager._primitives
+    assert "stop_welding" in manager._primitives
