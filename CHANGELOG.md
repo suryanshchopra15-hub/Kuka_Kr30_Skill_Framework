@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The project follows Semantic Versioning.
 
-## [Unreleased]
+## [1.1.0] - 2026-11-30
 
 ### Added
 
@@ -31,6 +31,7 @@ The project follows Semantic Versioning.
 - Added a common scheduled controller trajectory start.
 - Configured simulation time for coordinated execution.
 - Updated torch visual and collision geometry.
+- Removed obsolete welding rod visual while preserving its reference frame.
 - Added the validated trajectory execution path to CircularWeldSkill.
 - Updated primitive registry test expectations.
 - Expanded framework documentation.
