@@ -235,7 +235,7 @@
     <joint name="${prefix}tool0-welding_torch" type="fixed">
       <parent link="${prefix}tool0"/>
       <child link="${prefix}welding_torch"/>
-      <origin xyz="0.15 0 0" rpy="0 1.57079632679 0"/>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
     </joint>
 
     <link name="${prefix}tcp"/>

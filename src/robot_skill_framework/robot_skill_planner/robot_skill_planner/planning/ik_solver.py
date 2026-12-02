@@ -1,4 +1,5 @@
-from math import sqrt
+from rclpy.time import Time
+from tf2_ros import Buffer, TransformListener
 
 from moveit_msgs.srv import GetPositionIK
 from geometry_msgs.msg import PoseStamped
@@ -11,6 +12,13 @@ class IKSolver:
     def __init__(self, node):
 
         self._node = node
+
+        self._tf_buffer = Buffer()
+        self._tf_listener = TransformListener(
+            self._tf_buffer,
+            node,
+            spin_thread=False,
+        )
 
         self._client = node.create_client(
             GetPositionIK,
@@ -76,6 +84,43 @@ class IKSolver:
 
         return rotated[:3]
 
+    def _get_tool0_to_tcp(self):
+        """Read the actual tool transformation from TF."""
+
+        stamp = Time()
+
+        if not self._tf_buffer.can_transform(
+            "tool0", "tcp", stamp
+        ):
+            future = self._tf_buffer.wait_for_transform_async(
+                "tool0", "tcp", stamp
+            )
+
+            if not future.done():
+                rclpy.spin_until_future_complete(
+                    self._node,
+                    future,
+                    timeout_sec=5.0,
+                )
+
+            if not future.done():
+                future.cancel()
+                raise RuntimeError(
+                    "tool0 -> tcp transform unavailable."
+                )
+
+        transform = self._tf_buffer.lookup_transform(
+            "tool0", "tcp", stamp
+        ).transform
+
+        p = transform.translation
+        q = transform.rotation
+
+        return (
+            (p.x, p.y, p.z),
+            (q.x, q.y, q.z, q.w),
+        )
+
     @classmethod
     def _tcp_pose_to_tool0_pose(
         cls,
@@ -86,68 +131,28 @@ class IKSolver:
         qy,
         qz,
         qw,
+        tool_offset,
+        tool_rotation,
     ):
-        """
-        Convert a desired TCP pose into the corresponding tool0 pose.
+        """Convert desired TCP pose using the model-derived transform."""
 
-        URDF chain:
-
-            tool0
-              |
-              +-- welding_torch
-              |
-              +-- tcp
-
-        tool0 -> welding_torch:
-            xyz = (0.15, 0, 0)
-            rpy = (0, pi/2, 0)
-
-        welding_torch -> tcp:
-            xyz = (0, 0, 0.15)
-
-        The resulting tool0 -> tcp transform is represented here
-        as a 0.30 m translation along tool0 X and a Ry(pi/2)
-        rotation.
-        """
-
-        tcp_q = (
-            qx,
-            qy,
-            qz,
-            qw,
-        )
-
-        tool0_to_tcp_q = (
-            0.0,
-            sqrt(0.5),
-            0.0,
-            sqrt(0.5),
-        )
+        tcp_q = (qx, qy, qz, qw)
 
         tool0_q = cls._quaternion_multiply(
             tcp_q,
-            cls._quaternion_inverse(
-                tool0_to_tcp_q
-            ),
+            cls._quaternion_inverse(tool_rotation),
         )
 
         offset_in_base = cls._rotate_vector(
             tool0_q,
-            (0.30, 0.0, 0.0),
+            tool_offset,
         )
 
-        tool0_x = x - offset_in_base[0]
-        tool0_y = y - offset_in_base[1]
-        tool0_z = z - offset_in_base[2]
-
         return (
-            tool0_x,
-            tool0_y,
-            tool0_z,
-            tool0_q[0],
-            tool0_q[1],
-            tool0_q[2],
-            tool0_q[3],
+            x - offset_in_base[0],
+            y - offset_in_base[1],
+            z - offset_in_base[2],
+            *tool0_q,
         )
 
 
@@ -167,6 +172,8 @@ class IKSolver:
 
         if target_link == "tcp":
 
+            tool_offset, tool_rotation = self._get_tool0_to_tcp()
+
             (
                 x,
                 y,
@@ -183,6 +190,8 @@ class IKSolver:
                 qy,
                 qz,
                 qw,
+                tool_offset,
+                tool_rotation,
             )
 
         elif target_link != "tool0":
