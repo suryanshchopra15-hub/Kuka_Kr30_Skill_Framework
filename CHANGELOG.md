@@ -1,3 +1,14 @@
+## V2.0.0 - 2026-12-02
+
+- Implemented axial welding torch mounting.
+- Generalized the TCP transformation using TF.
+- Passed all 65 existing regression tests.
+- Validated 37 welding waypoints and 368 configurations.
+- Completed integrated coordinated welding execution.
+- Analysed 361 synchronized experimental samples.
+- Added six V1 and V2 comparative figures.
+- Preserved the original V1 baseline and results.
+
 # Changelog
 
 All notable changes to this project will be documented in this file.

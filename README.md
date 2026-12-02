@@ -1,3 +1,11 @@
+> **V2 axial torch configuration**
+>
+> See [V2 documentation](README_V2.md) for updated
+> experimental results and trajectory information.
+>
+> The original documentation below describes V1.
+> Do not execute V1 joint trajectories with V2 mounting.
+
 # Modular Robotics Skill Framework
 
 ## Overview
