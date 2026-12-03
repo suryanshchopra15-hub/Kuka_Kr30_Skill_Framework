@@ -1,0 +1,21 @@
+{
+  "source_plan": "validated_am_with_approach_20261204_000045.json",
+  "source_plan_sha256": "15c43b4f4bf8f8dffb698e21f85a88eb8d1095514b187c1ac33116fbd9e6ac76",
+  "envelope_type": "conservative_solid_cylinder",
+  "outer_radius_m": 0.205,
+  "layer_height_m": 0.003,
+  "checked_configurations": 1845,
+  "layer_checks": {
+    "1": 180,
+    "2": 185,
+    "3": 185,
+    "4": 185,
+    "5": 185,
+    "6": 185,
+    "7": 185,
+    "8": 185,
+    "9": 185,
+    "10": 185
+  },
+  "validation_passed": true
+}
