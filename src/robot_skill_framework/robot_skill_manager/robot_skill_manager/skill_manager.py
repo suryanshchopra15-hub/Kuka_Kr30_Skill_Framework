@@ -10,6 +10,10 @@ from robot_skill_manager.skills.circular_weld_skill import (
     CircularWeldSkill,
 )
 
+from robot_skill_manager.skills.additive_manufacturing_skill import (
+    AdditiveManufacturingSkill,
+)
+
 from robot_skill_welding_cell.welding_process import (
     WeldingProcess,
 )
@@ -38,6 +42,10 @@ class SkillManager:
             "rotate_table": RotateTableSkill(planner),
             "approach_and_inspect": ApproachAndInspectSkill(
                 planner
+            ),
+            "additive_manufacturing": AdditiveManufacturingSkill(
+                planner,
+                welding_process=self._welding_process,
             ),
             "circular_weld": CircularWeldSkill(
                 planner,
@@ -101,6 +109,11 @@ class SkillManager:
             return self._skills[
                 "approach_and_inspect"
             ].execute(
+                **parameters
+            )
+
+        if task_name == "additive_manufacturing":
+            return self._skills["additive_manufacturing"].execute(
                 **parameters
             )
 

@@ -130,6 +130,7 @@ def test_skill_manager_registry(monkeypatch):
         "approach_and_inspect",
         "rotate_table",
         "circular_weld",
+        "additive_manufacturing",
     }
 
     assert set(manager._primitives.keys()) == {
