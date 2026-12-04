@@ -1,0 +1,356 @@
+DATABASE INTEGRITY:
+('ok',)
+1796412088.767297 | rosbag2_recorder | Press SPACE for pausing/resuming
+1796412088.770682 | rosbag2_recorder | Listening for topics...
+1796412088.770701 | rosbag2_recorder | Event publisher thread: Starting
+1796412088.775111 | rosbag2_recorder | Subscribed to topic '/tf_static'
+1796412088.779556 | rosbag2_recorder | Subscribed to topic '/rosout'
+1796412088.780673 | rosbag2_recorder | Subscribed to topic '/tf'
+1796412088.782184 | rosbag2_recorder | Subscribed to topic '/clock'
+1796412088.782287 | rosbag2_recorder | Recording...
+1796412088.888882 | rosbag2_recorder | Subscribed to topic '/joint_trajectory_controller/controller_state'
+1796412088.890828 | rosbag2_recorder | Subscribed to topic '/joint_states'
+1796412088.891486 | rosbag2_recorder | Subscribed to topic '/welding_cell/joint_states'
+1796412088.892143 | rosbag2_recorder | Subscribed to topic '/welding_cell/rotary_table_controller/controller_state'
+1796412088.892173 | rosbag2_recorder | All requested topics are subscribed. Stopping discovery...
+1796412136.411330 | task_manager | Executing task: additive_manufacturing
+1796412136.671414 | task_manager | Endpoint settled: robot=0.00000000 rad, table=0.00000000 rad
+1796412136.843709 | task_manager | AM PREFLIGHT approach: passed
+1796412136.989059 | task_manager | AM PREFLIGHT layer_1: passed
+1796412136.996724 | task_manager | AM PREFLIGHT transition_1_2: passed
+1796412137.123856 | task_manager | AM PREFLIGHT layer_2: passed
+1796412137.131615 | task_manager | AM PREFLIGHT transition_2_3: passed
+1796412137.246603 | task_manager | AM PREFLIGHT layer_3: passed
+1796412137.253847 | task_manager | AM PREFLIGHT transition_3_4: passed
+1796412137.382292 | task_manager | AM PREFLIGHT layer_4: passed
+1796412137.390842 | task_manager | AM PREFLIGHT transition_4_5: passed
+1796412137.525741 | task_manager | AM PREFLIGHT layer_5: passed
+1796412137.534341 | task_manager | AM PREFLIGHT transition_5_6: passed
+1796412137.678375 | task_manager | AM PREFLIGHT layer_6: passed
+1796412137.686423 | task_manager | AM PREFLIGHT transition_6_7: passed
+1796412137.828461 | task_manager | AM PREFLIGHT layer_7: passed
+1796412137.839101 | task_manager | AM PREFLIGHT transition_7_8: passed
+1796412137.980022 | task_manager | AM PREFLIGHT layer_8: passed
+1796412137.989186 | task_manager | AM PREFLIGHT transition_8_9: passed
+1796412138.132825 | task_manager | AM PREFLIGHT layer_9: passed
+1796412138.141069 | task_manager | AM PREFLIGHT transition_9_10: passed
+1796412138.284542 | task_manager | AM PREFLIGHT layer_10: passed
+1796412138.323998 | task_manager | AM PREFLIGHT retract: passed
+1796412138.545376 | task_manager | Endpoint settled: robot=0.00000000 rad, table=0.00000000 rad
+1796412138.548762 | task_manager | AM preflight configuration checks: 2175
+1796412138.778265 | task_manager | Endpoint settled: robot=0.00000000 rad, table=0.00000000 rad
+1796412138.781934 | task_manager | AM PHASE START approach at 322.064000000 s
+1796412138.785182 | task_manager | Common trajectory start: 324.064000000
+1796412138.785707 | task_manager | Sending synchronized robot and rotary-table trajectories with 55 points.
+1796412138.786501 | joint_trajectory_controller | Received new action goal
+1796412138.786613 | joint_trajectory_controller | Accepted new action goal
+1796412138.786751 | welding_cell.rotary_table_controller | Received new action goal
+1796412138.786853 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412138.787874 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412164.366493 | joint_trajectory_controller | Goal reached, success!
+1796412164.367376 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412164.389269 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412164.853452 | task_manager | Endpoint settled: robot=0.00097393 rad, table=0.00000000 rad
+1796412164.853759 | task_manager | AM PHASE COMPLETE approach at 345.061000000 s
+1796412165.102010 | task_manager | Endpoint settled: robot=0.00030563 rad, table=0.00000000 rad
+1796412165.105347 | task_manager | AM PHASE START layer_1 at 345.285000000 s
+1796412165.105645 | task_manager | AM WELDING ON layer_1 at 345.285000000 s
+1796412165.107223 | task_manager | Common trajectory start: 347.285000000
+1796412165.107671 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412165.108060 | joint_trajectory_controller | Received new action goal
+1796412165.108134 | joint_trajectory_controller | Accepted new action goal
+1796412165.108321 | welding_cell.rotary_table_controller | Received new action goal
+1796412165.108361 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412165.109492 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412239.564461 | joint_trajectory_controller | Goal reached, success!
+1796412239.565619 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412239.607753 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412239.608092 | task_manager | AM WELDING OFF layer_1 at 410.161000000 s
+1796412240.140139 | task_manager | Endpoint settled: robot=0.00006480 rad, table=0.00094907 rad
+1796412240.140436 | task_manager | AM PHASE COMPLETE layer_1 at 410.660000000 s
+1796412240.392155 | task_manager | Endpoint settled: robot=0.00002034 rad, table=0.00026804 rad
+1796412240.397756 | task_manager | AM PHASE START transition_1_2 at 410.885000000 s
+1796412240.398349 | task_manager | Common trajectory start: 412.885000000
+1796412240.398650 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412240.398910 | joint_trajectory_controller | Received new action goal
+1796412240.399009 | joint_trajectory_controller | Accepted new action goal
+1796412240.399032 | welding_cell.rotary_table_controller | Received new action goal
+1796412240.399085 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412240.399712 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412245.066793 | joint_trajectory_controller | Goal reached, success!
+1796412245.070533 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412245.101045 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412245.368984 | task_manager | Endpoint settled: robot=0.00008535 rad, table=0.00000000 rad
+1796412245.369252 | task_manager | AM PHASE COMPLETE transition_1_2 at 415.140000000 s
+1796412245.591285 | task_manager | Endpoint settled: robot=0.00002976 rad, table=0.00000000 rad
+1796412245.594395 | task_manager | AM PHASE START layer_2 at 415.344000000 s
+1796412245.594793 | task_manager | AM WELDING ON layer_2 at 415.344000000 s
+1796412245.596074 | task_manager | Common trajectory start: 417.344000000
+1796412245.596378 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412245.596686 | joint_trajectory_controller | Received new action goal
+1796412245.596741 | joint_trajectory_controller | Accepted new action goal
+1796412245.596848 | welding_cell.rotary_table_controller | Received new action goal
+1796412245.596888 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412245.597574 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412319.970075 | joint_trajectory_controller | Goal reached, success!
+1796412319.971120 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412319.996431 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412319.996768 | task_manager | AM WELDING OFF layer_2 at 480.205000000 s
+1796412320.612959 | task_manager | Endpoint settled: robot=0.00007173 rad, table=0.00094422 rad
+1796412320.613601 | task_manager | AM PHASE COMPLETE layer_2 at 480.701000000 s
+1796412320.873464 | task_manager | Endpoint settled: robot=0.00002251 rad, table=0.00029631 rad
+1796412320.876500 | task_manager | AM PHASE START transition_2_3 at 480.925000000 s
+1796412320.877160 | task_manager | Common trajectory start: 482.925000000
+1796412320.877578 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412320.877875 | joint_trajectory_controller | Received new action goal
+1796412320.877924 | joint_trajectory_controller | Accepted new action goal
+1796412320.878015 | welding_cell.rotary_table_controller | Received new action goal
+1796412320.878069 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412320.879170 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412325.485645 | joint_trajectory_controller | Goal reached, success!
+1796412325.486921 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412325.528995 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412325.761296 | task_manager | Endpoint settled: robot=0.00008593 rad, table=0.00000000 rad
+1796412325.762319 | task_manager | AM PHASE COMPLETE transition_2_3 at 485.181000000 s
+1796412326.005118 | task_manager | Endpoint settled: robot=0.00002697 rad, table=0.00000000 rad
+1796412326.007968 | task_manager | AM PHASE START layer_3 at 485.403000000 s
+1796412326.008639 | task_manager | AM WELDING ON layer_3 at 485.403000000 s
+1796412326.010242 | task_manager | Common trajectory start: 487.403000000
+1796412326.010554 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412326.010920 | joint_trajectory_controller | Received new action goal
+1796412326.010978 | joint_trajectory_controller | Accepted new action goal
+1796412326.011109 | welding_cell.rotary_table_controller | Received new action goal
+1796412326.011155 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412326.011883 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412400.091012 | joint_trajectory_controller | Goal reached, success!
+1796412400.092488 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412400.110872 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412400.111589 | task_manager | AM WELDING OFF layer_3 at 550.259000000 s
+1796412400.666129 | task_manager | Endpoint settled: robot=0.00007939 rad, table=0.00104375 rad
+1796412400.666506 | task_manager | AM PHASE COMPLETE layer_3 at 550.741000000 s
+1796412400.941051 | task_manager | Endpoint settled: robot=0.00002491 rad, table=0.00032754 rad
+1796412400.944581 | task_manager | AM PHASE START transition_3_4 at 550.964000000 s
+1796412400.945147 | task_manager | Common trajectory start: 552.964000000
+1796412400.945469 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412400.945710 | joint_trajectory_controller | Received new action goal
+1796412400.945764 | joint_trajectory_controller | Accepted new action goal
+1796412400.945842 | welding_cell.rotary_table_controller | Received new action goal
+1796412400.945898 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412400.946859 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412405.511025 | joint_trajectory_controller | Goal reached, success!
+1796412405.512974 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412405.547192 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412405.784344 | task_manager | Endpoint settled: robot=0.00008585 rad, table=0.00000000 rad
+1796412405.784598 | task_manager | AM PHASE COMPLETE transition_3_4 at 555.221000000 s
+1796412406.037699 | task_manager | Endpoint settled: robot=0.00002694 rad, table=0.00000000 rad
+1796412406.041724 | task_manager | AM PHASE START layer_4 at 555.443000000 s
+1796412406.041986 | task_manager | AM WELDING ON layer_4 at 555.443000000 s
+1796412406.043451 | task_manager | Common trajectory start: 557.443000000
+1796412406.044019 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412406.044761 | joint_trajectory_controller | Received new action goal
+1796412406.044918 | joint_trajectory_controller | Accepted new action goal
+1796412406.045064 | welding_cell.rotary_table_controller | Received new action goal
+1796412406.045178 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412406.046779 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412479.595040 | joint_trajectory_controller | Goal reached, success!
+1796412479.595926 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412479.648072 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412479.649127 | task_manager | AM WELDING OFF layer_4 at 620.320000000 s
+1796412480.204767 | task_manager | Endpoint settled: robot=0.00007950 rad, table=0.00104375 rad
+1796412480.205243 | task_manager | AM PHASE COMPLETE layer_4 at 620.781000000 s
+1796412480.456887 | task_manager | Endpoint settled: robot=0.00002495 rad, table=0.00032754 rad
+1796412480.465552 | task_manager | AM PHASE START transition_4_5 at 621.007000000 s
+1796412480.466341 | task_manager | Common trajectory start: 623.007000000
+1796412480.468429 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412480.469015 | joint_trajectory_controller | Received new action goal
+1796412480.469115 | welding_cell.rotary_table_controller | Received new action goal
+1796412480.469123 | joint_trajectory_controller | Accepted new action goal
+1796412480.469175 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412480.470261 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412485.191201 | joint_trajectory_controller | Goal reached, success!
+1796412485.192279 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412485.220541 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412485.464411 | task_manager | Endpoint settled: robot=0.00008765 rad, table=0.00000000 rad
+1796412485.465352 | task_manager | AM PHASE COMPLETE transition_4_5 at 625.261000000 s
+1796412485.707620 | task_manager | Endpoint settled: robot=0.00002750 rad, table=0.00000000 rad
+1796412485.710683 | task_manager | AM PHASE START layer_5 at 625.484000000 s
+1796412485.710925 | task_manager | AM WELDING ON layer_5 at 625.484000000 s
+1796412485.712401 | task_manager | Common trajectory start: 627.484000000
+1796412485.712801 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412485.713232 | joint_trajectory_controller | Received new action goal
+1796412485.713292 | joint_trajectory_controller | Accepted new action goal
+1796412485.713369 | welding_cell.rotary_table_controller | Received new action goal
+1796412485.713413 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412485.715658 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412559.396892 | joint_trajectory_controller | Goal reached, success!
+1796412559.397712 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412559.413316 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412559.413706 | task_manager | AM WELDING OFF layer_5 at 690.334000000 s
+1796412559.977360 | task_manager | Endpoint settled: robot=0.00007201 rad, table=0.00094422 rad
+1796412559.977661 | task_manager | AM PHASE COMPLETE layer_5 at 690.841000000 s
+1796412560.251419 | task_manager | Endpoint settled: robot=0.00002260 rad, table=0.00029631 rad
+1796412560.256903 | task_manager | AM PHASE START transition_5_6 at 691.065000000 s
+1796412560.258131 | task_manager | Common trajectory start: 693.065000000
+1796412560.259277 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412560.259942 | joint_trajectory_controller | Received new action goal
+1796412560.260088 | joint_trajectory_controller | Accepted new action goal
+1796412560.260761 | welding_cell.rotary_table_controller | Received new action goal
+1796412560.260859 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412560.265377 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412564.855078 | joint_trajectory_controller | Goal reached, success!
+1796412564.858443 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412564.863682 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412565.141632 | task_manager | Endpoint settled: robot=0.00009678 rad, table=0.00000000 rad
+1796412565.142016 | task_manager | AM PHASE COMPLETE transition_5_6 at 695.301000000 s
+1796412565.368541 | task_manager | Endpoint settled: robot=0.00003037 rad, table=0.00000000 rad
+1796412565.374831 | task_manager | AM PHASE START layer_6 at 695.525000000 s
+1796412565.375759 | task_manager | AM WELDING ON layer_6 at 695.525000000 s
+1796412565.379092 | task_manager | Common trajectory start: 697.525000000
+1796412565.379505 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412565.380002 | joint_trajectory_controller | Received new action goal
+1796412565.380090 | joint_trajectory_controller | Accepted new action goal
+1796412565.380192 | welding_cell.rotary_table_controller | Received new action goal
+1796412565.380256 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412565.382148 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412639.636932 | joint_trajectory_controller | Goal reached, success!
+1796412639.638230 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412639.680143 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412639.680566 | task_manager | AM WELDING OFF layer_6 at 760.402000000 s
+1796412640.217096 | task_manager | Endpoint settled: robot=0.00007247 rad, table=0.00094907 rad
+1796412640.217480 | task_manager | AM PHASE COMPLETE layer_6 at 760.881000000 s
+1796412640.443208 | task_manager | Endpoint settled: robot=0.00002274 rad, table=0.00029783 rad
+1796412640.446413 | task_manager | AM PHASE START transition_6_7 at 761.105000000 s
+1796412640.448092 | task_manager | Common trajectory start: 763.105000000
+1796412640.449168 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412640.449728 | joint_trajectory_controller | Received new action goal
+1796412640.449808 | joint_trajectory_controller | Accepted new action goal
+1796412640.449961 | welding_cell.rotary_table_controller | Received new action goal
+1796412640.450019 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412640.451416 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412645.038879 | joint_trajectory_controller | Goal reached, success!
+1796412645.040468 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412645.052811 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412645.274534 | task_manager | Endpoint settled: robot=0.00009722 rad, table=0.00000000 rad
+1796412645.275073 | task_manager | AM PHASE COMPLETE transition_6_7 at 765.341000000 s
+1796412645.524572 | task_manager | Endpoint settled: robot=0.00003051 rad, table=0.00000000 rad
+1796412645.531382 | task_manager | AM PHASE START layer_7 at 765.564000000 s
+1796412645.532549 | task_manager | AM WELDING ON layer_7 at 765.564000000 s
+1796412645.534858 | task_manager | Common trajectory start: 767.564000000
+1796412645.535431 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412645.536808 | joint_trajectory_controller | Received new action goal
+1796412645.536975 | joint_trajectory_controller | Accepted new action goal
+1796412645.537759 | welding_cell.rotary_table_controller | Received new action goal
+1796412645.537929 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412645.541541 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412719.386598 | joint_trajectory_controller | Goal reached, success!
+1796412719.387573 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412719.437496 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412719.437927 | task_manager | AM WELDING OFF layer_7 at 830.448000000 s
+1796412719.911920 | task_manager | Endpoint settled: robot=0.00007220 rad, table=0.00094422 rad
+1796412719.912471 | task_manager | AM PHASE COMPLETE layer_7 at 830.921000000 s
+1796412720.173753 | task_manager | Endpoint settled: robot=0.00002266 rad, table=0.00029631 rad
+1796412720.176648 | task_manager | AM PHASE START transition_7_8 at 831.145000000 s
+1796412720.177412 | task_manager | Common trajectory start: 833.145000000
+1796412720.177963 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412720.178799 | joint_trajectory_controller | Received new action goal
+1796412720.178926 | joint_trajectory_controller | Accepted new action goal
+1796412720.179528 | welding_cell.rotary_table_controller | Received new action goal
+1796412720.179662 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412720.182108 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412724.759600 | joint_trajectory_controller | Goal reached, success!
+1796412724.760771 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412724.780920 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412724.995749 | task_manager | Endpoint settled: robot=0.00009766 rad, table=0.00000000 rad
+1796412724.996081 | task_manager | AM PHASE COMPLETE transition_7_8 at 835.381000000 s
+1796412725.243651 | task_manager | Endpoint settled: robot=0.00003065 rad, table=0.00000000 rad
+1796412725.252167 | task_manager | AM PHASE START layer_8 at 835.604000000 s
+1796412725.253153 | task_manager | AM WELDING ON layer_8 at 835.604000000 s
+1796412725.255621 | task_manager | Common trajectory start: 837.604000000
+1796412725.256206 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412725.256669 | joint_trajectory_controller | Received new action goal
+1796412725.256748 | joint_trajectory_controller | Accepted new action goal
+1796412725.256821 | welding_cell.rotary_table_controller | Received new action goal
+1796412725.256856 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412725.258722 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412798.987064 | joint_trajectory_controller | Goal reached, success!
+1796412798.988095 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412799.006903 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412799.007293 | task_manager | AM WELDING OFF layer_8 at 900.459000000 s
+1796412799.549461 | task_manager | Endpoint settled: robot=0.00007230 rad, table=0.00094422 rad
+1796412799.550521 | task_manager | AM PHASE COMPLETE layer_8 at 900.961000000 s
+1796412799.910167 | task_manager | Endpoint settled: robot=0.00002269 rad, table=0.00029631 rad
+1796412799.914159 | task_manager | AM PHASE START transition_8_9 at 901.185000000 s
+1796412799.914828 | task_manager | Common trajectory start: 903.185000000
+1796412799.915198 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412799.915487 | joint_trajectory_controller | Received new action goal
+1796412799.915597 | joint_trajectory_controller | Accepted new action goal
+1796412799.915918 | welding_cell.rotary_table_controller | Received new action goal
+1796412799.915985 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412799.918095 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412804.508901 | joint_trajectory_controller | Goal reached, success!
+1796412804.509943 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412804.517587 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412804.753512 | task_manager | Endpoint settled: robot=0.00009811 rad, table=0.00000000 rad
+1796412804.753844 | task_manager | AM PHASE COMPLETE transition_8_9 at 905.421000000 s
+1796412804.998248 | task_manager | Endpoint settled: robot=0.00003079 rad, table=0.00000000 rad
+1796412805.004564 | task_manager | AM PHASE START layer_9 at 905.645000000 s
+1796412805.005008 | task_manager | AM WELDING ON layer_9 at 905.645000000 s
+1796412805.010476 | task_manager | Common trajectory start: 907.645000000
+1796412805.011031 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412805.011518 | joint_trajectory_controller | Received new action goal
+1796412805.011572 | joint_trajectory_controller | Accepted new action goal
+1796412805.011746 | welding_cell.rotary_table_controller | Received new action goal
+1796412805.011814 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412805.016403 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412879.793314 | joint_trajectory_controller | Goal reached, success!
+1796412879.794880 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412879.812150 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412879.812609 | task_manager | AM WELDING OFF layer_9 at 970.498000000 s
+1796412880.334530 | task_manager | Endpoint settled: robot=0.00007277 rad, table=0.00094907 rad
+1796412880.334834 | task_manager | AM PHASE COMPLETE layer_9 at 971.001000000 s
+1796412880.588071 | task_manager | Endpoint settled: robot=0.00002284 rad, table=0.00029783 rad
+1796412880.591679 | task_manager | AM PHASE START transition_9_10 at 971.225000000 s
+1796412880.592320 | task_manager | Common trajectory start: 973.225000000
+1796412880.592670 | task_manager | Sending synchronized robot and rotary-table trajectories with 2 points.
+1796412880.592990 | joint_trajectory_controller | Received new action goal
+1796412880.593063 | joint_trajectory_controller | Accepted new action goal
+1796412880.593112 | welding_cell.rotary_table_controller | Received new action goal
+1796412880.593185 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412880.595339 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412885.253700 | joint_trajectory_controller | Goal reached, success!
+1796412885.254994 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412885.295071 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412885.563507 | task_manager | Endpoint settled: robot=0.00008870 rad, table=0.00000000 rad
+1796412885.564070 | task_manager | AM PHASE COMPLETE transition_9_10 at 975.481000000 s
+1796412885.810392 | task_manager | Endpoint settled: robot=0.00002784 rad, table=0.00000000 rad
+1796412885.815285 | task_manager | AM PHASE START layer_10 at 975.704000000 s
+1796412885.816027 | task_manager | AM WELDING ON layer_10 at 975.704000000 s
+1796412885.820644 | task_manager | Common trajectory start: 977.704000000
+1796412885.821679 | task_manager | Sending synchronized robot and rotary-table trajectories with 37 points.
+1796412885.823211 | joint_trajectory_controller | Received new action goal
+1796412885.823363 | joint_trajectory_controller | Accepted new action goal
+1796412885.824013 | welding_cell.rotary_table_controller | Received new action goal
+1796412885.824204 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412885.831800 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412960.195014 | joint_trajectory_controller | Goal reached, success!
+1796412960.196009 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412960.225734 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412960.226141 | task_manager | AM WELDING OFF layer_10 at 1040.569000000 s
+1796412960.789189 | task_manager | Endpoint settled: robot=0.00007251 rad, table=0.00094422 rad
+1796412960.789531 | task_manager | AM PHASE COMPLETE layer_10 at 1041.061000000 s
+1796412961.077980 | task_manager | Endpoint settled: robot=0.00002275 rad, table=0.00032923 rad
+1796412961.084929 | task_manager | AM PHASE START retract at 1041.286000000 s
+1796412961.086141 | task_manager | Common trajectory start: 1043.286000000
+1796412961.086553 | task_manager | Sending synchronized robot and rotary-table trajectories with 11 points.
+1796412961.086889 | joint_trajectory_controller | Received new action goal
+1796412961.086939 | joint_trajectory_controller | Accepted new action goal
+1796412961.087092 | welding_cell.rotary_table_controller | Received new action goal
+1796412961.087198 | welding_cell.rotary_table_controller | Accepted new action goal
+1796412961.091203 | task_manager | Both synchronized robot and rotary-table goals were accepted.
+1796412968.889009 | joint_trajectory_controller | Goal reached, success!
+1796412968.890106 | welding_cell.rotary_table_controller | Goal reached, success!
+1796412968.939018 | task_manager | Synchronized robot and rotary-table execution completed successfully.
+1796412969.164843 | task_manager | Endpoint settled: robot=0.00057714 rad, table=0.00000000 rad
+1796412969.165178 | task_manager | AM PHASE COMPLETE retract at 1048.561000000 s
+1796412969.165399 | task_manager | AM COMPLETE MOTION SUCCESS. Final retract settled.
+1796412969.168414 | task_manager | AM temporary material envelope removed.
